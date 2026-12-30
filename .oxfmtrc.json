@@ -14,5 +14,6 @@
     "newlinesBetween": true,
     "order": "asc"
   },
-  "sortTailwindcss": true
+  "sortTailwindcss": true,
+  "ignorePatterns": ["dist/**", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
 }
