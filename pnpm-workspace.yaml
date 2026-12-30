@@ -1,3 +1,2 @@
 allowBuilds:
-  '@parcel/watcher': true
   simple-git-hooks: true
