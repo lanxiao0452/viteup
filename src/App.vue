@@ -1,41 +1,56 @@
 <template>
-  <RouterView />
+  <main
+    class="relative flex min-h-svh flex-col items-center justify-center gap-16 px-6 py-16 [&_section]:flex [&_section]:w-full [&_section]:max-w-xl [&_section]:flex-col [&_section]:items-center [&_section]:gap-6"
+  >
+    <div
+      class="text-muted-foreground bg-muted absolute top-4 right-4 inline-flex h-8 w-fit items-center justify-center rounded-lg p-0.75"
+    >
+      <button
+        v-for="theme in themes"
+        :key="theme.value"
+        :data-active="activeTheme === theme.value"
+        @click="activeTheme = theme.value"
+        class="text-foreground/60 hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground data-[active=true]:bg-background data-[active=true]:text-foreground dark:data-[active=true]:border-input dark:data-[active=true]:bg-input/30 dark:data-[active=true]:text-foreground inline-flex items-center justify-center rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none"
+      >
+        {{ theme.label }}
+      </button>
+    </div>
+    <RouterView />
+  </main>
 </template>
 
-<style lang="scss">
-#app {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 50px;
-  width: 100%;
-  padding: 50px 30px;
-}
+<script setup lang="ts">
+import { ref, watchEffect, onMounted, onUnmounted } from 'vue'
 
-.viteup {
-  font-size: 36px;
-  font-weight: bold;
-}
+const storageKey = 'viteup-theme-appearance'
+const themes = [
+  { label: 'System', value: 'system' },
+  { label: 'Light', value: 'light' },
+  { label: 'Dark', value: 'dark' },
+]
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+const savedTheme = localStorage.getItem(storageKey)
+const activeTheme = ref(themes.find((theme) => theme.value === savedTheme)?.value ?? 'system')
 
-.divider {
-  width: 100%;
-  height: 1px;
-  background-color: color-mix(in srgb, var(--v-text-color) 10%, transparent);
-}
-
-.link {
-  color: var(--v-text-color);
-  font-size: 14px;
-  font-weight: bold;
-  background-color: var(--v-bg-color);
-  border: 1px solid color-mix(in srgb, var(--v-text-color) 20%, transparent);
-  border-radius: 6px;
-  padding: 8px 16px;
-  transition: 0.2s;
-
-  &:hover {
-    background-color: color-mix(in srgb, var(--v-text-color) 20%, transparent);
+function handleSystemThemeChange() {
+  if (activeTheme.value === 'system') {
+    document.documentElement.classList.toggle('dark', systemTheme.matches)
   }
 }
-</style>
+
+watchEffect(() => {
+  localStorage.setItem(storageKey, activeTheme.value)
+  document.documentElement.classList.toggle(
+    'dark',
+    activeTheme.value === 'dark' || (activeTheme.value === 'system' && systemTheme.matches),
+  )
+})
+
+onMounted(() => {
+  systemTheme.addEventListener('change', handleSystemThemeChange)
+})
+
+onUnmounted(() => {
+  systemTheme.removeEventListener('change', handleSystemThemeChange)
+})
+</script>
