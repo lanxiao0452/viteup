@@ -1,6 +1,13 @@
 import IndexView from '@/views/index/Index.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
+declare module 'vue-router' {
+  interface RouteMeta {
+    title?: string
+    description?: string
+  }
+}
+
 // Default title and description.
 // Set `meta.title` and `meta.description` in the router configuration to customize each page.
 // When changing the title or description, also update the <title> and <meta name="description"> in index.html.
