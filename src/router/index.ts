@@ -1,6 +1,15 @@
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_TITLE_TEMPLATE } from '@/config/site'
 import IndexView from '@/views/index/Index.vue'
 import { createRouter, createWebHistory } from 'vue-router'
+
+// Default title and description.
+// Set `meta.title` and `meta.description` in the router configuration to customize each page.
+// When changing the title or description, also update the <title> and <meta name="description"> in index.html.
+const SITE_TITLE = 'Viteup'
+const SITE_DESCRIPTION = 'Welcome to Viteup'
+
+// Template for route-specific titles. ':title' is replaced with the value of `meta.title`.
+// Example: ':title | Viteup' becomes 'About | Viteup' when `meta.title` is 'About'.
+const SITE_TITLE_TEMPLATE = ':title | Viteup'
 
 const router = createRouter({
   history: createWebHistory(),
